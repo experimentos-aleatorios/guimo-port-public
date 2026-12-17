@@ -1,0 +1,20 @@
+# Build outputs
+m32/build/
+build/out/
+*.o
+*.a
+*.d
+*.so
+*.exe
+*.EXE
+
+# Original game data & runtime settings (supply your own copy)
+*.jbc
+*.JBC
+*.dna
+*.DNA
+GUIMO.SET
+GUIMO.TMP
+
+__pycache__/
+*.pyc
