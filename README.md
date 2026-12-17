@@ -2,7 +2,42 @@
 
 Native 32-bit Linux (SDL2) port of the 1997 MS-DOS game **Guimo**, compiled directly from the [guimo-decomp-public](https://github.com/experimentos-aleatorios/guimo-decomp-public) decompilation sources.
 
-This repository includes the SDL2 HAL, DJGPP compatibility layer, native overrides, and optional high-resolution replacement assets (`assets/hires/`). Original game data files (`guimo.jbc`, `guimo.dna`) are **not** included — supply your own copy of the game data to play.
+This repository includes the SDL2 HAL, DJGPP compatibility layer, native overrides, and optional high-resolution true-color replacement assets (`assets/hires/`). Original game data files (`guimo.jbc`, `guimo.dna`) are **not** included — supply your own copy of the game data to play.
+
+## Screenshots & Comparisons
+
+### Classic 320×200 VGA vs. Hi-Res Mode (`--hi-res`)
+
+![Classic 320x200 VGA vs. Hi-Res Stage Gameplay](screenshots/compare_stages.png)
+
+### Close-Up Comparisons — Environments, Tiles & Parallax Art
+
+![Close-Up Comparisons — Environments, Tiles & Parallax Art](screenshots/closeup_environments.png)
+
+### Close-Up Comparisons — Title Art, Menus & Super-Res Font
+
+![Close-Up Comparisons — Title Art, Menus & Super-Res Font](screenshots/closeup_art_and_hud.png)
+
+### Title Screen, Character Art & Stage Select
+
+![Title Screen, Character Art & Stage Select Comparison](screenshots/compare_title_menus.png)
+
+### High-Resolution Gameplay Gallery (`--hi-res --scale 4`)
+
+| Deekore Ruins | Forest Village |
+| :---: | :---: |
+| ![Deekore Ruins Hi-Res](screenshots/hires_deekore_ruins.png) | ![Forest Village Hi-Res](screenshots/hires_forest_village.png) |
+
+| Ghost Castle | Orongo Falls |
+| :---: | :---: |
+| ![Ghost Castle Hi-Res](screenshots/hires_ghost_castle.png) | ![Orongo Falls Hi-Res](screenshots/hires_orongo_falls.png) |
+
+<details>
+<summary>More stages — Star Gate (1280×800 Hi-Res)</summary>
+
+![Star Gate Hi-Res](screenshots/hires_stargate.png)
+
+</details>
 
 ## Repository Layout
 
@@ -13,6 +48,7 @@ This repository includes the SDL2 HAL, DJGPP compatibility layer, native overrid
 - `m32/overrides/` — Native-port overrides for decompiled game units that require platform adaptations or enhancements.
 - `build/` — Symbol-alias and trampoline generator (`build/gen_syms.py`).
 - `assets/hires/` — Optional high-resolution true-color replacement backgrounds, tiles, menus, and font sheets (`--hi-res`).
+- `screenshots/` — Promotional hi-res gameplay captures and Classic vs. Hi-Res comparisons.
 - `Makefile` — Top-level build targets.
 
 ## Prerequisites (Linux)
@@ -43,21 +79,26 @@ make clean
 Place your copy of `guimo.jbc` in the working directory (or pass `--assets /path/to/dir`), then run:
 
 ```sh
-# Classic 320x200 VGA look
-./m32/build/guimo
+# Classic 320x200 VGA look (4x window scale)
+./m32/build/guimo --play --scale 4
 
 # With high-resolution true-color replacement assets
-./m32/build/guimo --hi-res
+./m32/build/guimo --play --hi-res --scale 4
+
+# Fullscreen widescreen overscan + hi-res assets + smooth VSync
+./m32/build/guimo --play --hi-res --overscan --smooth
 ```
 
 ### Common Command-Line Options
 
+- `--play` — Launch the full game (requires `guimo.jbc`).
 - `--hi-res` — Enable high-resolution replacement backgrounds, tiles, and UI (`assets/hires/`).
 - `--hi-res-dir DIR` — Load hi-res replacement assets from a custom directory.
+- `--overscan` — Start fullscreen and render map tiles/actors beyond the classic 320×192 viewport.
 - `--assets DIR` — Directory containing `guimo.jbc`.
-- `--scale N` — Window integer scale factor.
-- `--smooth` — Enable linear texture filtering.
-- `--no-vsync` — Disable VSync.
+- `--scale N` — Window integer scale factor (`1..6`).
+- `--smooth` — Smooth 1:1 monitor-locked VSync with fixed-timestep render interpolation.
+- `--no-vsync` — Disable hardware VSync.
 - `--fps-overlay` — Display FPS counter.
 - `--record FILE` / `--replay FILE` — Record or replay deterministic input traces.
 - `--headless` / `--smoke` — Run headless / boot smoke test.
